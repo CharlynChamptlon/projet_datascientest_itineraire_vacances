@@ -1,0 +1,40 @@
+[2025-07-27T15:04:37.238+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.create_ville_and_liaisons manual__2025-07-27T15:04:34.935913+00:00 [queued]>
+[2025-07-27T15:04:37.253+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.create_ville_and_liaisons manual__2025-07-27T15:04:34.935913+00:00 [queued]>
+[2025-07-27T15:04:37.253+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-27T15:04:37.272+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): create_ville_and_liaisons> on 2025-07-27 15:04:34.935913+00:00
+[2025-07-27T15:04:37.281+0000] {standard_task_runner.py:60} INFO - Started process 692 to run task
+[2025-07-27T15:04:37.285+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'a_pipeline_communes_poi', 'create_ville_and_liaisons', 'manual__2025-07-27T15:04:34.935913+00:00', '--job-id', '35', '--raw', '--subdir', 'DAGS_FOLDER/bfc_etl_final.py', '--cfg-path', '/tmp/tmpw4evk5sn']
+[2025-07-27T15:04:37.286+0000] {standard_task_runner.py:88} INFO - Job 35: Subtask create_ville_and_liaisons
+[2025-07-27T15:04:37.302+0000] {warnings.py:109} WARNING - /home/***/.local/lib/python3.8/site-packages/***/settings.py:194: DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+  SQL_ALCHEMY_CONN = conf.get("database", "SQL_ALCHEMY_CONN")
+
+[2025-07-27T15:04:37.346+0000] {task_command.py:423} INFO - Running <TaskInstance: a_pipeline_communes_poi.create_ville_and_liaisons manual__2025-07-27T15:04:34.935913+00:00 [running]> on host 4600f13e8a1a
+[2025-07-27T15:04:37.465+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='a_pipeline_communes_poi' AIRFLOW_CTX_TASK_ID='create_ville_and_liaisons' AIRFLOW_CTX_EXECUTION_DATE='2025-07-27T15:04:34.935913+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-27T15:04:34.935913+00:00'
+[2025-07-27T15:10:13.215+0000] {logging_mixin.py:188} INFO -    ville1  ville2    distance
+0    21.0    70.0   39.709982
+1    61.0   254.0   83.416494
+2   227.0   249.0   18.234092
+3   249.0   266.0   52.218776
+4   266.0   234.0   25.071396
+5   244.0   271.0  132.308366
+6   273.0   303.0   24.874249
+7   303.0   356.0  213.133728
+8   356.0   442.0  150.532642
+[2025-07-27T15:10:13.235+0000] {logging_mixin.py:188} INFO -       ville1  ville2    distance  id_liaison
+0          1       3   13.022156           1
+1          1       5    2.533450           2
+2          1      11   13.771062           3
+3          1      13    8.140768           4
+4          1      14   11.377209           5
+...      ...     ...         ...         ...
+3979     266     234   25.071396        3980
+3980     244     271  132.308366        3981
+3981     273     303   24.874249        3982
+3982     303     356  213.133728        3983
+3983     356     442  150.532642        3984
+
+[3984 rows x 4 columns]
+[2025-07-27T15:10:13.276+0000] {python.py:201} INFO - Done. Returned value was: None
+[2025-07-27T15:10:13.288+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=a_pipeline_communes_poi, task_id=create_ville_and_liaisons, execution_date=20250727T150434, start_date=20250727T150437, end_date=20250727T151013
+[2025-07-27T15:10:13.330+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-27T15:10:13.362+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

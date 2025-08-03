@@ -1,0 +1,28 @@
+[2025-07-27T14:59:03.106+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.data_transform_poi manual__2025-07-27T14:58:57.315811+00:00 [queued]>
+[2025-07-27T14:59:03.118+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.data_transform_poi manual__2025-07-27T14:58:57.315811+00:00 [queued]>
+[2025-07-27T14:59:03.118+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-27T14:59:03.137+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): data_transform_poi> on 2025-07-27 14:58:57.315811+00:00
+[2025-07-27T14:59:03.145+0000] {standard_task_runner.py:60} INFO - Started process 481 to run task
+[2025-07-27T14:59:03.148+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'a_pipeline_communes_poi', 'data_transform_poi', 'manual__2025-07-27T14:58:57.315811+00:00', '--job-id', '32', '--raw', '--subdir', 'DAGS_FOLDER/bfc_etl_final.py', '--cfg-path', '/tmp/tmpq6q034or']
+[2025-07-27T14:59:03.149+0000] {standard_task_runner.py:88} INFO - Job 32: Subtask data_transform_poi
+[2025-07-27T14:59:03.164+0000] {warnings.py:109} WARNING - /home/***/.local/lib/python3.8/site-packages/***/settings.py:194: DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+  SQL_ALCHEMY_CONN = conf.get("database", "SQL_ALCHEMY_CONN")
+
+[2025-07-27T14:59:03.221+0000] {task_command.py:423} INFO - Running <TaskInstance: a_pipeline_communes_poi.data_transform_poi manual__2025-07-27T14:58:57.315811+00:00 [running]> on host 4600f13e8a1a
+[2025-07-27T14:59:03.330+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='a_pipeline_communes_poi' AIRFLOW_CTX_TASK_ID='data_transform_poi' AIRFLOW_CTX_EXECUTION_DATE='2025-07-27T14:58:57.315811+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-27T14:58:57.315811+00:00'
+[2025-07-27T14:59:06.942+0000] {logging_mixin.py:188} INFO - Erreur : Le fichier 'data/villes_BFC_1000.csv' est introuvable.
+[2025-07-27T14:59:14.612+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/scripts/s02_data_transform_poi.py", line 87, in main
+    coords_villes = villes_bfc[["latitude", "longitude"]].values
+UnboundLocalError: local variable 'villes_bfc' referenced before assignment
+[2025-07-27T14:59:14.628+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=a_pipeline_communes_poi, task_id=data_transform_poi, execution_date=20250727T145857, start_date=20250727T145903, end_date=20250727T145914
+[2025-07-27T14:59:14.653+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 32 for task data_transform_poi (local variable 'villes_bfc' referenced before assignment; 481)
+[2025-07-27T14:59:14.770+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-07-27T14:59:14.796+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

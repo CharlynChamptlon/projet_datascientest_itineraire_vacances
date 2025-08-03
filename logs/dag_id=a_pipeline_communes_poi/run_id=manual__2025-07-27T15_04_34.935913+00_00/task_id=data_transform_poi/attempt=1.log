@@ -1,0 +1,31 @@
+[2025-07-27T15:10:16.187+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.data_transform_poi manual__2025-07-27T15:04:34.935913+00:00 [queued]>
+[2025-07-27T15:10:16.205+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.data_transform_poi manual__2025-07-27T15:04:34.935913+00:00 [queued]>
+[2025-07-27T15:10:16.206+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-07-27T15:10:16.242+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): data_transform_poi> on 2025-07-27 15:04:34.935913+00:00
+[2025-07-27T15:10:16.254+0000] {standard_task_runner.py:60} INFO - Started process 891 to run task
+[2025-07-27T15:10:16.263+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'a_pipeline_communes_poi', 'data_transform_poi', 'manual__2025-07-27T15:04:34.935913+00:00', '--job-id', '36', '--raw', '--subdir', 'DAGS_FOLDER/bfc_etl_final.py', '--cfg-path', '/tmp/tmpxyk9tpyc']
+[2025-07-27T15:10:16.265+0000] {standard_task_runner.py:88} INFO - Job 36: Subtask data_transform_poi
+[2025-07-27T15:10:16.287+0000] {warnings.py:109} WARNING - /home/***/.local/lib/python3.8/site-packages/***/settings.py:194: DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+  SQL_ALCHEMY_CONN = conf.get("database", "SQL_ALCHEMY_CONN")
+
+[2025-07-27T15:10:16.338+0000] {task_command.py:423} INFO - Running <TaskInstance: a_pipeline_communes_poi.data_transform_poi manual__2025-07-27T15:04:34.935913+00:00 [running]> on host 4600f13e8a1a
+[2025-07-27T15:10:16.483+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='a_pipeline_communes_poi' AIRFLOW_CTX_TASK_ID='data_transform_poi' AIRFLOW_CTX_EXECUTION_DATE='2025-07-27T15:04:34.935913+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-27T15:04:34.935913+00:00'
+[2025-07-27T15:10:25.180+0000] {logging_mixin.py:188} INFO - ici
+[2025-07-27T15:10:25.214+0000] {logging_mixin.py:188} INFO -                                            label  ... ville_proche
+0                            Château de Guédelon  ...          473
+1                 Site d'escalade de la Goulette  ...          217
+2                   Hôtel du Nord by Bestwestern  ...          355
+3      Grande balade de la Chapelle de Montempuy  ...          239
+4                        Brit Hôtel Mâcon Centre  ...          355
+...                                          ...  ...          ...
+25756                       Le Carmel de la Paix  ...          329
+25758                                     Lavoir  ...          268
+25759                                   L'indigo  ...           19
+25760                              Rodet Antonin  ...          360
+25761                Club motonautique jurassien  ...          212
+
+[21191 rows x 8 columns]
+[2025-07-27T15:10:25.861+0000] {python.py:201} INFO - Done. Returned value was: None
+[2025-07-27T15:10:25.880+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=a_pipeline_communes_poi, task_id=data_transform_poi, execution_date=20250727T150434, start_date=20250727T151016, end_date=20250727T151025
+[2025-07-27T15:10:25.961+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-07-27T15:10:25.987+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,17 @@
+[2025-08-03T14:25:04.814+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.create_ville_and_liaisons manual__2025-08-03T14:25:00.085189+00:00 [queued]>
+[2025-08-03T14:25:04.828+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: a_pipeline_communes_poi.create_ville_and_liaisons manual__2025-08-03T14:25:00.085189+00:00 [queued]>
+[2025-08-03T14:25:04.829+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-08-03T14:25:04.850+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): create_ville_and_liaisons> on 2025-08-03 14:25:00.085189+00:00
+[2025-08-03T14:25:04.859+0000] {standard_task_runner.py:60} INFO - Started process 2449 to run task
+[2025-08-03T14:25:04.863+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'a_pipeline_communes_poi', 'create_ville_and_liaisons', 'manual__2025-08-03T14:25:00.085189+00:00', '--job-id', '41', '--raw', '--subdir', 'DAGS_FOLDER/bfc_etl_final.py', '--cfg-path', '/tmp/tmp9kjr07l4']
+[2025-08-03T14:25:04.864+0000] {standard_task_runner.py:88} INFO - Job 41: Subtask create_ville_and_liaisons
+[2025-08-03T14:25:04.883+0000] {warnings.py:109} WARNING - /home/***/.local/lib/python3.8/site-packages/***/settings.py:194: DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+  SQL_ALCHEMY_CONN = conf.get("database", "SQL_ALCHEMY_CONN")
+
+[2025-08-03T14:25:04.949+0000] {task_command.py:423} INFO - Running <TaskInstance: a_pipeline_communes_poi.create_ville_and_liaisons manual__2025-08-03T14:25:00.085189+00:00 [running]> on host 4600f13e8a1a
+[2025-08-03T14:25:05.097+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='a_pipeline_communes_poi' AIRFLOW_CTX_TASK_ID='create_ville_and_liaisons' AIRFLOW_CTX_EXECUTION_DATE='2025-08-03T14:25:00.085189+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-08-03T14:25:00.085189+00:00'
+[2025-08-03T14:25:05.142+0000] {logging_mixin.py:188} INFO - Une erreur s'est produite : name 'villes_plus_2000_hab' is not defined
+[2025-08-03T14:25:05.143+0000] {python.py:201} INFO - Done. Returned value was: None
+[2025-08-03T14:25:05.155+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=a_pipeline_communes_poi, task_id=create_ville_and_liaisons, execution_date=20250803T142500, start_date=20250803T142504, end_date=20250803T142505
+[2025-08-03T14:25:05.196+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-08-03T14:25:05.223+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check
